@@ -1,6 +1,6 @@
 # REMAG
 
-[![Preprint DOI](https://img.shields.io/badge/Preprint%20DOI-10.64898%2F2026.03.05.709928-blue)](https://doi.org/10.64898/2026.03.05.709928)
+[![Bioinformatics DOI](https://img.shields.io/badge/Bioinformatics-10.1093%2Fbioinformatics%2Fbtag901-blue)](https://doi.org/10.1093/bioinformatics/btag901)
 [![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.16762340.svg)](https://doi.org/10.5281/zenodo.16762340)
 
 **R**ecovery of **E**ukaryotic **M**etagenome-**A**ssembled **G**enomes using contrastive learning. REMAG bins eukaryotic genomes from mixed prokaryotic–eukaryotic metagenomes using sequence composition and optional coverage data.
@@ -216,18 +216,16 @@ The classifier builds on [HyenaDNA](https://github.com/HazyResearch/hyena-dna): 
 
 ## Citation
 
-If you use REMAG in your research, please cite:
+If you use REMAG in your research, please cite the [Bioinformatics article](https://doi.org/10.1093/bioinformatics/btag901).
 
 ```bibtex
-@article {G{\'o}mez-P{\'e}rez2026.03.05.709928,
-	author = {G{\'o}mez-P{\'e}rez, Daniel and Raguideau, S{\'e}bastien and Warring, Sally and James, Robert and Hildebrand, Falk and Quince, Christopher},
-	title = {REMAG: recovery of eukaryotic genomes from metagenomic data using contrastive learning},
-	elocation-id = {2026.03.05.709928},
-	year = {2026},
-	doi = {10.64898/2026.03.05.709928},
-	publisher = {Cold Spring Harbor Laboratory},
-	URL = {https://www.biorxiv.org/content/early/2026/03/08/2026.03.05.709928},
-	eprint = {https://www.biorxiv.org/content/early/2026/03/08/2026.03.05.709928.full.pdf},
-	journal = {bioRxiv}
+@article{GomezPerez2026REMAG,
+  author = {G{\'o}mez-P{\'e}rez, Daniel and Raguideau, S{\'e}bastien and Warring, Sally and James, Robert and Dor{\'e}, Hugo and Marbouty, Martial and Maignien, Lo{\"i}s and Hildebrand, Falk and Quince, Christopher},
+  title = {{REMAG}: recovery of eukaryotic genomes from metagenomic data using non-contrastive self-supervised learning},
+  journal = {Bioinformatics},
+  year = {2026},
+  pages = {btag901},
+  doi = {10.1093/bioinformatics/btag901},
+  url = {https://doi.org/10.1093/bioinformatics/btag901}
 }
 ```
