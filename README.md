@@ -97,7 +97,7 @@ FASTA input may be gzipped. Contig IDs (the first word of each header) must be u
 
 Use one file per sample, and don't mix BAM/CRAM with precomputed coverage.
 
-**BAM/CRAM:** coordinate-sorted alignments against the input assembly. Missing indexes are created, so pre-index files in read-only directories. If coverage runs out of memory, reduce `--threads` or `--coverage-batch-size`.
+**BAM/CRAM:** coordinate-sorted alignments against the input assembly. Missing indexes are created, so pre-index files in read-only directories.
 
 **Contig-level TSV/TXT:** whitespace-separated, no header, contig ID first and coverage last. Every fragment of a contig gets the same value.
 
