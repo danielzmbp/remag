@@ -71,8 +71,6 @@ singularity run --bind "$(pwd):/data" remag.sif \
   /data/contigs.fasta -c /data/alignments.bam -o /data/output
 ```
 
-For reproducible runs, record the installed version with `remag --version`.
-
 ## Usage
 
 ```bash
