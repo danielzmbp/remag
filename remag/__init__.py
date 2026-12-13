@@ -1,5 +1,6 @@
 """
-REMAG: Recovery of Eukaryotic Metagenome-Assembled Genomes using contrastive learning
+REMAG: Recovery of Eukaryotic Metagenome-Assembled Genomes using
+non-contrastive self-supervised learning.
 """
 
 from importlib.metadata import PackageNotFoundError, version

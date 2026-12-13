@@ -71,5 +71,5 @@ jobs:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_TOKEN }}
           repository: ${{ secrets.DOCKER_USERNAME }}/remag
-          short-description: "Eukaryotic genome recovery from metagenomes using contrastive learning"
+          short-description: "Eukaryotic genome binning with non-contrastive self-supervised learning"
           readme-filepath: ./README.md

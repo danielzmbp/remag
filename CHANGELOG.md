@@ -564,7 +564,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Initial release of REMAG
 - Bacterial filtering using 4CAC XGBoost classifier
-- Contrastive learning with Siamese neural networks
+- Non-contrastive self-supervised learning with a Siamese network and Barlow Twins
 - HDBSCAN clustering for genome binning
 - Quality assessment using eukaryotic core genes
 - Command-line interface with rich-click

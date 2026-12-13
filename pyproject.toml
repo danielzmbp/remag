@@ -21,7 +21,7 @@ keywords = [
     "metagenomics",
     "binning",
     "neural networks",
-    "contrastive learning",
+    "non-contrastive self-supervised learning",
     "bioinformatics",
 ]
 classifiers = [
