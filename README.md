@@ -3,7 +3,7 @@
 [![Bioinformatics DOI](https://img.shields.io/badge/Bioinformatics-10.1093%2Fbioinformatics%2Fbtag901-blue)](https://doi.org/10.1093/bioinformatics/btag901)
 [![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.16762340.svg)](https://doi.org/10.5281/zenodo.16762340)
 
-**R**ecovery of **E**ukaryotic **M**etagenome-**A**ssembled **G**enomes using contrastive learning. REMAG bins eukaryotic genomes from mixed prokaryotic–eukaryotic metagenomes using sequence composition and optional coverage data.
+**R**ecovery of **E**ukaryotic **M**etagenome-**A**ssembled **G**enomes from mixed prokaryotic–eukaryotic metagenomes. REMAG uses non-contrastive self-supervised learning with Barlow Twins to learn contig embeddings from sequence composition and optional read coverage.
 
 [Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Common Options](#common-options) · [How It Works](#how-it-works) · [Output](#output) · [Troubleshooting](#troubleshooting) · [Citation](#citation)
 

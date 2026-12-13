@@ -170,7 +170,7 @@ click.rich_click.OPTION_GROUPS = {
             "options": ["--threads", "--verbose", "--keep-intermediate", "--force"],
         },
         {
-            "name": "Contrastive Learning",
+            "name": "Self-Supervised Learning",
             "options": [
                 "--epochs",
                 "--batch-size",
@@ -237,8 +237,8 @@ def custom_help_callback(ctx, param, value):
         original_doc = ctx.command.help
         ctx.command.help = (
             "**REMAG**: Recovery of Eukaryotic Metagenome-Assembled Genomes\n\n"
-            "A specialized metagenomic binning tool for recovering high-quality eukaryotic genomes "
-            "from mixed prokaryotic-eukaryotic samples using contrastive learning."
+            "REMAG uses non-contrastive self-supervised learning to bin eukaryotic "
+            "genomes from mixed metagenomes."
         )
 
         # Temporarily filter parameters to only show basic ones
@@ -353,7 +353,7 @@ def validate_coverage_options(ctx, param, value):
     type=click.IntRange(min=1),
     default=100,
     show_default=True,
-    help="Number of training epochs for contrastive learning model. The learning-rate "
+    help="Number of training epochs. The learning-rate "
     "schedule rescales to this budget (fixed 10-epoch warmup, cosine anneal over the "
     "remainder), so shorter budgets are complete schedules rather than truncated ones.",
 )
@@ -362,21 +362,21 @@ def validate_coverage_options(ctx, param, value):
     type=click.IntRange(min=2),
     default=2048,
     show_default=True,
-    help="Batch size for contrastive learning training.",
+    help="Number of fragment pairs per training batch.",
 )
 @click.option(
     "--embedding-dim",
     type=click.IntRange(min=1),
     default=256,
     show_default=True,
-    help="Dimensionality of contig embeddings in contrastive learning.",
+    help="Dimensionality of contig embeddings.",
 )
 @click.option(
     "--base-learning-rate",
     type=float,
     default=5e-3,
     show_default=True,
-    help="Base learning rate for contrastive learning training (scaled by batch size).",
+    help="Base learning rate (scaled by batch size).",
 )
 @click.option(
     "--barlow-lambda",
@@ -415,7 +415,7 @@ def validate_coverage_options(ctx, param, value):
     type=click.IntRange(min=1),
     default=5000000,
     show_default=True,
-    help="Maximum number of positive pairs for contrastive learning training.",
+    help="Maximum number of positive fragment pairs used for training.",
 )
 @click.option(
     "-t",
@@ -562,8 +562,8 @@ def main_cli(
     """
     **REMAG**: Recovery of Eukaryotic Metagenome-Assembled Genomes
 
-    A specialized metagenomic binning tool for recovering high-quality eukaryotic genomes
-    from mixed prokaryotic-eukaryotic samples using contrastive learning.
+    REMAG uses non-contrastive self-supervised learning to bin eukaryotic
+    genomes from mixed metagenomes.
 
     ## Basic Usage
 

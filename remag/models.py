@@ -195,8 +195,8 @@ class TrainingManager:
             optimizer, self.args
         )
 
-        # Use BarlowTwinsLoss for contrastive learning. The CLI is the single source
-        # of truth for this value; a missing attribute is a bug, not a default.
+        # The CLI sets the Barlow Twins redundancy reduction weight.
+        # A missing attribute here indicates a bug in argument handling.
         lambda_param = self.args.barlow_lambda
         criterion = BarlowTwinsLoss(lambda_param=lambda_param)
         logger.info(f"Using BarlowTwinsLoss (lambda={lambda_param})")
@@ -725,7 +725,7 @@ class SiameseNetwork(nn.Module):
 
 class SequenceDataset(Dataset):
     def __init__(self, features_df, max_positive_pairs=500000):
-        """Initialize contrastive learning dataset with positive pairs from same contigs.
+        """Pair fragments from the same contig for self-supervised training.
 
         Args:
             features_df: DataFrame with k-mer and coverage features
@@ -804,7 +804,7 @@ class SequenceDataset(Dataset):
 
 
 def train_siamese_network(features_df, args):
-    """Train the Siamese network for contrastive learning.
+    """Train the Siamese network with the Barlow Twins objective.
 
     Args:
         features_df: DataFrame with k-mer and coverage features

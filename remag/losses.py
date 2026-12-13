@@ -1,9 +1,4 @@
-"""
-Loss functions for contrastive learning in REMAG.
-
-This module contains the loss functions used for training the Siamese network:
-- BarlowTwinsLoss: Self-supervised contrastive learning
-"""
+"""Barlow Twins loss for non-contrastive self-supervised learning."""
 
 import torch
 import torch.nn as nn

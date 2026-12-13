@@ -82,5 +82,9 @@ def test_metadata_comes_from_zenodo_json():
 
     assert metadata["title"].endswith("v0.4.4")
     assert metadata["version"] == "0.4.4"
+    assert "non-contrastive self-supervised learning" in metadata["description"]
+    assert "Barlow Twins" in metadata["description"]
+    assert "non-contrastive self-supervised learning" in metadata["keywords"]
+    assert "contrastive learning" not in metadata["keywords"]
     assert "HyenaDNA" in metadata["description"]
     assert "HDBSCAN" not in metadata["description"]

@@ -1,6 +1,6 @@
 {
     "title": "REMAG: Recovering high-quality eukaryotic genomes from complex metagenomes",
-    "description": "<p>REMAG recovers eukaryotic metagenome-assembled genomes from mixed prokaryotic-eukaryotic samples.</p><p><strong>Key Features:</strong></p><ul><li>Single-model HyenaDNA filtering with deterministic window sampling</li><li>Contrastive embeddings learned from sequence composition and coverage</li><li>Weighted greedy Leiden clustering across multiple resolutions</li><li>Core-gene analysis with miniprot</li><li>Unified bin rescue with graph and core-gene safeguards</li></ul>",
+    "description": "<p>REMAG recovers eukaryotic metagenome-assembled genomes (MAGs) from samples containing both prokaryotes and eukaryotes. It uses non-contrastive self-supervised learning to turn sequence composition and optional read coverage into contig embeddings. The Barlow Twins objective encourages similar embeddings for fragments of the same contig without requiring negative pairs.</p><p>REMAG uses HyenaDNA to identify likely eukaryotic contigs. It then applies Leiden clustering at several resolutions to a graph of similar contigs. Eukaryotic single-copy marker genes mapped with miniprot help REMAG select bins, merge fragments of the same genome and assign previously unbinned contigs.</p><p><a href=\"https://github.com/danielzmbp/remag\">Source code and documentation</a> · <a href=\"https://doi.org/10.1093/bioinformatics/btag901\">Method paper in Bioinformatics</a></p>",
     "upload_type": "software",
     "license": "MIT",
     "creators": [
@@ -15,7 +15,7 @@
         "binning",
         "eukaryotes",
         "machine learning",
-        "contrastive learning",
+        "non-contrastive self-supervised learning",
         "bioinformatics"
     ],
     "related_identifiers": [
