@@ -173,6 +173,10 @@ def filter_bacterial_contigs(
 
     Returns:
         str: Path to filtered FASTA file
+
+    Raises:
+        ClassifierPolicyError: If the classifier cannot start or its predictions
+            are invalid
     """
     name_without_ext = get_fasta_stem(fasta_file)
 
@@ -221,14 +225,10 @@ def filter_bacterial_contigs(
         )
     except ClassifierPolicyError:
         raise
-    except ImportError as e:
-        logger.error(
-            f"HyenaDNA classifier not found: {e}. Using original FASTA without filtering"
-        )
-        return fasta_file
     except Exception as e:
-        logger.error(f"Failed to initialize HyenaDNA classifier: {e}")
-        return fasta_file
+        raise ClassifierPolicyError(
+            f"Failed to initialize HyenaDNA classifier: {e}"
+        ) from e
 
     n_total = n_eukaryotic = n_filtered = 0
     eukaryote_filter_threshold = EUKARYOTE_FILTER_THRESHOLD

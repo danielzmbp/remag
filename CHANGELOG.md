@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Stop the run with an error when the HyenaDNA classifier cannot start, instead
+  of continuing with unfiltered contigs. Use `--skip-bacterial-filter` to run
+  without filtering.
+
 ### Fixed
 - Support PyTorch 2.16, which removed `torch.jit.script`. The HyenaDNA filter could
   not start with that version.

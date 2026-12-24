@@ -10,10 +10,7 @@ A contig up to 4,096 bp is scored as one window. Longer contigs are scored with 
 
 Inference uses fixed batches of 64 contigs and up to 256 windows. Non-default `--hyenadna-batch-size` values are ignored with a warning.
 
-If no contigs pass, REMAG writes an empty filtered FASTA and stops before training. Checkpoint or prediction validation errors stop the run. Other failures are logged:
-
-- If the classifier fails to initialise, the original FASTA is used unfiltered.
-- If a batch fails, its contigs are kept without prediction rows.
+If no contigs pass, REMAG writes an empty filtered FASTA and stops before training. The run stops with an error if the classifier cannot start, or if checkpoint or prediction validation fails. If a batch fails for another reason, the failure is logged and its contigs are kept without prediction rows.
 
 Output names use the FASTA name without `.gz` and its extension: `contigs.fa.gz` gives `contigs_eukaryotic_filtered.fasta`. `--filter-only` with `--skip-bacterial-filter` produces no filtered FASTA.
 
