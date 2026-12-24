@@ -71,7 +71,6 @@ def fftconv(u, k, D):
     return out.to(dtype=u.dtype)
 
 
-@torch.jit.script
 def mul_sum(q, y):
     return (q * y).sum(dim=1)
 
