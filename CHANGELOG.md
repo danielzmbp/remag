@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Support PyTorch 2.16, which removed `torch.jit.script`. The HyenaDNA filter could
   not start with that version.
 
+### Removed
+- Remove the direct SciPy dependency, which REMAG does not import. scikit-learn
+  still installs it.
+
 ## [0.6.2] - 2026-11-03
 
 ### Added
