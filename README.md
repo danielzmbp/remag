@@ -221,6 +221,8 @@ If you use REMAG in your research, please cite the [Bioinformatics article](http
   author = {G{\'o}mez-P{\'e}rez, Daniel and Raguideau, S{\'e}bastien and Warring, Sally and James, Robert and Dor{\'e}, Hugo and Marbouty, Martial and Maignien, Lo{\"i}s and Hildebrand, Falk and Quince, Christopher},
   title = {{REMAG}: recovery of eukaryotic genomes from metagenomic data using non-contrastive self-supervised learning},
   journal = {Bioinformatics},
+  volume = {42},
+  number = {12},
   year = {2026},
   pages = {btag901},
   doi = {10.1093/bioinformatics/btag901},
