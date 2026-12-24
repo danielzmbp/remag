@@ -318,3 +318,15 @@ def test_model_policy_failure_does_not_disable_filtering(tmp_path):
     ):
         with pytest.raises(ClassifierPolicyError, match="SHA256"):
             filter_bacterial_contigs("input.fa", str(tmp_path / "out"))
+
+
+@pytest.mark.parametrize(
+    "failure", [AttributeError("no attribute 'script'"), ImportError("no torch")]
+)
+def test_classifier_start_failure_stops_filtering(tmp_path, failure):
+    from remag.filter_policy import ClassifierPolicyError
+
+    with patch("remag.hyenadna_classifier.HyenaDNAClassifier", side_effect=failure):
+        with pytest.raises(ClassifierPolicyError, match="Failed to initialize"):
+            filter_bacterial_contigs("input.fa", str(tmp_path / "out"))
+    assert not list((tmp_path / "out").iterdir())

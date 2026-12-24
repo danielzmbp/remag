@@ -83,3 +83,30 @@ def test_annotation_failure_stops_pipeline(tmp_path):
     rescue.assert_not_called()
     save.assert_not_called()
     assert not (tmp_path / "core_gene_duplication_results.json").exists()
+
+
+def test_filter_failure_stops_pipeline(tmp_path):
+    from remag.core import main
+
+    args = Namespace(
+        output=str(tmp_path / "out"),
+        fasta=str(tmp_path / "input.fa"),
+        verbose=False,
+        skip_bacterial_filter=False,
+        filter_only=True,
+        min_contig_length=1000,
+        bam=None,
+        tsv=None,
+    )
+    with (
+        patch(
+            "remag.core.filter_bacterial_contigs",
+            side_effect=RuntimeError("classifier failed"),
+        ),
+        patch("remag.core.get_features") as features,
+    ):
+        with pytest.raises(SystemExit) as caught:
+            main(args)
+
+    assert caught.value.code == 1
+    features.assert_not_called()
